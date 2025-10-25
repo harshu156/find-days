@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Days Until Event</title>
+<style>
+        *{font-size: 40px; text-align: center;  font-family: Cambria; margin: auto;}
+        h1 {background-color:white;margin:2%;}
+        body {background-color:pink;}
+        .fc {  width: 30%; border-radius: 30px; background-color: beige; padding: 2%; }
+     </style>
+
+</head>
+<body>
+<h1>How many days till the event?</h1><br>
+      <div class="fc">
+   
+  <input type="date" id="eventDate"><br><br>
+  <button onclick="findDays()">Find Days</button>
+  
+  <p id="result"></p>
+
+  <script>
+    function findDays() {
+      let inputDate = document.getElementById("eventDate").value;
+      if (!inputDate) {
+        document.getElementById("result").innerText = "Please enter a date!";
+        return;
+      }
+      
+      let today = new Date();
+      let eventDate = new Date(inputDate);
+      let diffTime = eventDate - today;
+      
+      if (diffTime < 0) {
+        document.getElementById("result").innerText = "That date has already passed!";
+      } else {
+        let days = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+        document.getElementById("result").innerText = days + " days left";
+      }
+    }
+  </script>
+<div>
+</body>
+</html>
